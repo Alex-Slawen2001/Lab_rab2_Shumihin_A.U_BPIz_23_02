@@ -1,0 +1,262 @@
+﻿<Window x:Class="Lab_rab2_Shumihin_A.U_BPIz_23_02.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Lab_rab2_Shumihin_A.U_BPIz-23-02"
+        Height="760"
+        Width="860"
+        MinHeight="700"
+        MinWidth="780"
+        WindowStartupLocation="CenterScreen">
+
+	<Window.Resources>
+		<SolidColorBrush x:Key="PrimaryTextBrush" Color="#1F2937"/>
+		<SolidColorBrush x:Key="SecondaryTextBrush" Color="#6B7280"/>
+		<SolidColorBrush x:Key="SoftBorderBrush" Color="#D1D5DB"/>
+		<SolidColorBrush x:Key="PanelBrush" Color="#FFFDFDFD"/>
+
+		<LinearGradientBrush x:Key="WindowBackgroundBrush" StartPoint="0,0" EndPoint="1,1">
+			<GradientStop Color="#FFF5F8FF" Offset="0"/>
+			<GradientStop Color="#FFEAF1FF" Offset="0.55"/>
+			<GradientStop Color="#FFFDFEFF" Offset="1"/>
+		</LinearGradientBrush>
+
+		<LinearGradientBrush x:Key="AccentButtonBrush" StartPoint="0,0" EndPoint="0,1">
+			<GradientStop Color="#FF4F8CFF" Offset="0"/>
+			<GradientStop Color="#FF2F6FE4" Offset="1"/>
+		</LinearGradientBrush>
+
+		<RadialGradientBrush x:Key="ResultBackgroundBrush" GradientOrigin="0.25,0.25" Center="0.5,0.5" RadiusX="1" RadiusY="1">
+			<GradientStop Color="#FFFFFFFF" Offset="0"/>
+			<GradientStop Color="#FFEFF6FF" Offset="1"/>
+		</RadialGradientBrush>
+
+		<Style x:Key="BaseTextBlockStyle" TargetType="TextBlock">
+			<Setter Property="FontFamily" Value="Segoe UI"/>
+			<Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}"/>
+			<Setter Property="VerticalAlignment" Value="Center"/>
+		</Style>
+
+		<Style x:Key="HeaderTextStyle" TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
+			<Setter Property="FontSize" Value="22"/>
+			<Setter Property="FontWeight" Value="Bold"/>
+			<Setter Property="HorizontalAlignment" Value="Center"/>
+		</Style>
+
+		<Style x:Key="HintTextStyle" TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
+			<Setter Property="FontSize" Value="13"/>
+			<Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}"/>
+			<Setter Property="TextWrapping" Value="Wrap"/>
+			<Setter Property="HorizontalAlignment" Value="Center"/>
+		</Style>
+
+		<Style x:Key="SectionTitleStyle" TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
+			<Setter Property="FontSize" Value="16"/>
+			<Setter Property="FontWeight" Value="SemiBold"/>
+		</Style>
+
+		<Style x:Key="BaseControlStyle" TargetType="Control">
+			<Setter Property="FontFamily" Value="Segoe UI"/>
+		</Style>
+
+		<Style TargetType="TextBox" BasedOn="{StaticResource BaseControlStyle}">
+			<Setter Property="Height" Value="32"/>
+			<Setter Property="Padding" Value="8,4"/>
+			<Setter Property="BorderBrush" Value="{StaticResource SoftBorderBrush}"/>
+			<Setter Property="BorderThickness" Value="1.2"/>
+			<Setter Property="Background" Value="White"/>
+			<Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}"/>
+		</Style>
+
+		<Style TargetType="ComboBox" BasedOn="{StaticResource BaseControlStyle}">
+			<Setter Property="Height" Value="32"/>
+			<Setter Property="BorderBrush" Value="{StaticResource SoftBorderBrush}"/>
+			<Setter Property="BorderThickness" Value="1.2"/>
+			<Setter Property="Background" Value="White"/>
+			<Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}"/>
+		</Style>
+
+		<Style TargetType="RadioButton" BasedOn="{StaticResource BaseControlStyle}">
+			<Setter Property="Margin" Value="0,0,0,10"/>
+			<Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}"/>
+			<Setter Property="FontSize" Value="14"/>
+		</Style>
+
+		<Style x:Key="BaseButtonStyle" TargetType="Button" BasedOn="{StaticResource BaseControlStyle}">
+			<Setter Property="Foreground" Value="White"/>
+			<Setter Property="Background" Value="{StaticResource AccentButtonBrush}"/>
+			<Setter Property="BorderBrush" Value="#FF2A5FC2"/>
+			<Setter Property="BorderThickness" Value="1"/>
+			<Setter Property="Padding" Value="14,8"/>
+			<Setter Property="Cursor" Value="Hand"/>
+			<Setter Property="Height" Value="38"/>
+		</Style>
+
+		<Style x:Key="MainActionButtonStyle" TargetType="Button" BasedOn="{StaticResource BaseButtonStyle}">
+			<Setter Property="Width" Value="160"/>
+			<Setter Property="HorizontalAlignment" Value="Center"/>
+		</Style>
+
+		<Style x:Key="CardBorderStyle" TargetType="Border">
+			<Setter Property="Padding" Value="14"/>
+			<Setter Property="CornerRadius" Value="10"/>
+			<Setter Property="BorderThickness" Value="1"/>
+			<Setter Property="BorderBrush" Value="{StaticResource SoftBorderBrush}"/>
+			<Setter Property="Background" Value="{StaticResource PanelBrush}"/>
+			<Setter Property="Margin" Value="0,0,0,10"/>
+		</Style>
+	</Window.Resources>
+
+	<Grid Background="{StaticResource WindowBackgroundBrush}">
+		<ScrollViewer VerticalScrollBarVisibility="Auto">
+			<StackPanel Margin="14">
+
+				<TextBlock Text="Лабораторная работа №2"
+                           Style="{StaticResource HeaderTextStyle}"/>
+
+				<TextBlock Text="Выберите формулу и задайте параметры. Для варианта 4 используйте четвертую панель."
+                           Style="{StaticResource HintTextStyle}"
+                           Margin="0,8,0,16"/>
+
+				<Border Style="{StaticResource CardBorderStyle}">
+					<RadioButton x:Name="RbFormula1" GroupName="FormulaGroup">
+						<StackPanel>
+							<TextBlock Text="Формула 1 (демонстрационная)"
+                                       FontWeight="SemiBold"
+                                       Margin="0,0,0,8"/>
+							<WrapPanel Margin="20,0,0,0">
+								<TextBlock Text="a:" Margin="0,0,5,0"/>
+								<TextBox x:Name="TxtA1"
+                                         Width="90"
+                                         Margin="0,0,12,0"
+                                         PreviewTextInput="DoubleTextBox_PreviewTextInput"
+                                         PreviewKeyDown="TextBox_PreviewKeyDown"/>
+
+								<TextBlock Text="b:" Margin="0,0,5,0"/>
+								<TextBox x:Name="TxtB1"
+                                         Width="90"
+                                         PreviewTextInput="DoubleTextBox_PreviewTextInput"
+                                         PreviewKeyDown="TextBox_PreviewKeyDown"/>
+							</WrapPanel>
+						</StackPanel>
+					</RadioButton>
+				</Border>
+
+				<Border Style="{StaticResource CardBorderStyle}">
+					<RadioButton x:Name="RbFormula2" GroupName="FormulaGroup">
+						<StackPanel>
+							<TextBlock Text="Формула 2 (демонстрационная)"
+                                       FontWeight="SemiBold"
+                                       Margin="0,0,0,8"/>
+							<WrapPanel Margin="20,0,0,0">
+								<TextBlock Text="m:" Margin="0,0,5,0"/>
+								<TextBox x:Name="TxtM2"
+                                         Width="90"
+                                         Margin="0,0,12,0"
+                                         PreviewTextInput="DoubleTextBox_PreviewTextInput"
+                                         PreviewKeyDown="TextBox_PreviewKeyDown"/>
+
+								<TextBlock Text="n:" Margin="0,0,5,0"/>
+								<TextBox x:Name="TxtN2"
+                                         Width="90"
+                                         PreviewTextInput="DoubleTextBox_PreviewTextInput"
+                                         PreviewKeyDown="TextBox_PreviewKeyDown"/>
+							</WrapPanel>
+						</StackPanel>
+					</RadioButton>
+				</Border>
+
+				<Border Style="{StaticResource CardBorderStyle}">
+					<RadioButton x:Name="RbFormula3" GroupName="FormulaGroup">
+						<StackPanel>
+							<TextBlock Text="Формула 3 (демонстрационная)"
+                                       FontWeight="SemiBold"
+                                       Margin="0,0,0,8"/>
+							<WrapPanel Margin="20,0,0,0">
+								<TextBlock Text="p:" Margin="0,0,5,0"/>
+								<TextBox x:Name="TxtP3"
+                                         Width="90"
+                                         Margin="0,0,12,0"
+                                         PreviewTextInput="DoubleTextBox_PreviewTextInput"
+                                         PreviewKeyDown="TextBox_PreviewKeyDown"/>
+
+								<TextBlock Text="q:" Margin="0,0,5,0"/>
+								<TextBox x:Name="TxtQ3"
+                                         Width="90"
+                                         PreviewTextInput="DoubleTextBox_PreviewTextInput"
+                                         PreviewKeyDown="TextBox_PreviewKeyDown"/>
+							</WrapPanel>
+						</StackPanel>
+					</RadioButton>
+				</Border>
+
+				<Border Style="{StaticResource CardBorderStyle}">
+					<RadioButton x:Name="RbFormula4"
+                                 GroupName="FormulaGroup"
+                                 IsChecked="True">
+						<StackPanel>
+							<TextBlock Text="Вариант 4: Z = Σ(i=1..N) Σ(j=1..K) ((sin(x) * x^i + f^j * y^j) / (i * j))"
+                                       FontWeight="SemiBold"
+                                       TextWrapping="Wrap"
+                                       Margin="0,0,0,8"/>
+							<WrapPanel Margin="20,0,0,0">
+								<TextBlock Text="x:" Margin="0,0,5,0"/>
+								<TextBox x:Name="TxtX"
+                                         Width="80"
+                                         Margin="0,0,12,0"
+                                         PreviewTextInput="DoubleTextBox_PreviewTextInput"
+                                         PreviewKeyDown="TextBox_PreviewKeyDown"/>
+
+								<TextBlock Text="y:" Margin="0,0,5,0"/>
+								<TextBox x:Name="TxtY"
+                                         Width="80"
+                                         Margin="0,0,12,0"
+                                         PreviewTextInput="DoubleTextBox_PreviewTextInput"
+                                         PreviewKeyDown="TextBox_PreviewKeyDown"/>
+
+								<TextBlock Text="f:" Margin="0,0,5,0"/>
+								<TextBox x:Name="TxtF"
+                                         Width="80"
+                                         Margin="0,0,12,0"
+                                         PreviewTextInput="DoubleTextBox_PreviewTextInput"
+                                         PreviewKeyDown="TextBox_PreviewKeyDown"/>
+
+								<TextBlock Text="N:" Margin="0,0,5,0"/>
+								<ComboBox x:Name="CmbN"
+                                          Width="80"
+                                          Margin="0,0,12,0"/>
+
+								<TextBlock Text="K:" Margin="0,0,5,0"/>
+								<ComboBox x:Name="CmbK"
+                                          Width="80"/>
+							</WrapPanel>
+						</StackPanel>
+					</RadioButton>
+				</Border>
+
+				<Button x:Name="BtnCalculate"
+                        Content="Считать"
+                        Style="{StaticResource MainActionButtonStyle}"
+                        Margin="0,12,0,12"
+                        Click="BtnCalculate_Click"/>
+
+				<Border Padding="14"
+                        CornerRadius="10"
+                        BorderBrush="{StaticResource SoftBorderBrush}"
+                        BorderThickness="1"
+                        Background="{StaticResource ResultBackgroundBrush}">
+					<StackPanel>
+						<TextBlock Text="Результат:"
+                                   Style="{StaticResource SectionTitleStyle}"
+                                   Margin="0,0,0,8"/>
+						<TextBlock x:Name="TxtResult"
+                                   Style="{StaticResource BaseTextBlockStyle}"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Text="—"/>
+					</StackPanel>
+				</Border>
+
+			</StackPanel>
+		</ScrollViewer>
+	</Grid>
+</Window>
